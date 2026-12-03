@@ -24,3 +24,5 @@ playwright/.cache/
 *.local
 *.log
 npm-debug.log*
+.vercel
+.env*
