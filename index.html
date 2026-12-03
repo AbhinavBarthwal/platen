@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en" data-theme="day">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    />
+    <meta
+      name="description"
+      content="Platen is a calm, distraction-free typewriter notes app. One sheet, 3,000 characters, real paper rhythm, night lamplight, and offline privacy."
+    />
+    <meta name="theme-color" content="#EFE8DF" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <title>Platen — Write like it matters.</title>
+    <script>
+      /* Apply saved or system color scheme before first paint to prevent theme flash. */
+      (function () {
+        try {
+          var saved = localStorage.getItem('platen:theme');
+          var prefersDark =
+            window.matchMedia &&
+            window.matchMedia('(prefers-color-scheme: dark)').matches;
+          var theme =
+            saved === 'day' || saved === 'night'
+              ? saved
+              : prefersDark
+                ? 'night'
+                : 'day';
+          document.documentElement.setAttribute('data-theme', theme);
+          var meta = document.querySelector('meta[name="theme-color"]');
+          if (meta) {
+            meta.setAttribute(
+              'content',
+              theme === 'night' ? '#120D14' : '#EFE8DF'
+            );
+          }
+        } catch (_e) {
+          /* Ignore storage errors in restricted environments. */
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

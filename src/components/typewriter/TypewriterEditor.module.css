@@ -1,0 +1,166 @@
+.editorViewport {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  display: flex;
+  flex-direction: column;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+  /* Fade older lines drifting toward the top of the sheet without fading paper grain */
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    rgba(0, 0, 0, 0.48) 10%,
+    rgba(0, 0, 0, 0.92) 22%,
+    #000 32%,
+    #000 100%
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    rgba(0, 0, 0, 0.48) 10%,
+    rgba(0, 0, 0, 0.92) 22%,
+    #000 32%,
+    #000 100%
+  );
+}
+
+.editorViewport::-webkit-scrollbar {
+  display: none;
+}
+
+.paperSpacer {
+  flex: 1 0 0px;
+  min-height: var(--space-4);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+
+.editorLayerStack {
+  position: relative;
+  display: grid;
+  width: 100%;
+  cursor: text;
+}
+
+.mirrorCell,
+.textareaCell {
+  grid-area: 1 / 1;
+  width: 100%;
+  min-height: 1.75em;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  font-family: var(--font-typewriter);
+  line-height: 1.68;
+  letter-spacing: 0.01em;
+  font-kerning: none;
+  font-variant-ligatures: none;
+  font-feature-settings: 'kern' 0, 'liga' 0;
+  white-space: pre-wrap;
+  overflow-wrap: break-word;
+  word-break: normal;
+  tab-size: 4;
+}
+
+.sizeS {
+  font-size: clamp(0.9375rem, 2.4vw, 1rem);
+}
+
+.sizeM {
+  font-size: clamp(1.0625rem, 2.8vw, 1.15rem);
+}
+
+.sizeL {
+  font-size: clamp(1.15rem, 3.2vw, 1.32rem);
+}
+
+@media (hover: none) and (pointer: coarse) {
+  .sizeS,
+  .sizeM {
+    font-size: 1.0625rem;
+  }
+}
+
+.textareaCell {
+  background: transparent;
+  color: transparent;
+  caret-color: transparent;
+  resize: none;
+  overflow: hidden;
+  outline: none;
+  z-index: 2;
+  -webkit-text-fill-color: transparent;
+}
+
+.textareaCell::selection {
+  background-color: rgba(181, 83, 60, 0.22);
+  color: transparent;
+}
+
+:global([data-theme='night']) .textareaCell::selection {
+  background-color: rgba(255, 201, 138, 0.24);
+}
+
+.correctionLayer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.correctionMark {
+  position: absolute;
+  font-family: var(--font-typewriter);
+  font-size: 0.9em;
+  line-height: 1;
+  color: var(--accent-text);
+  text-decoration: line-through;
+  text-decoration-thickness: 1.75px;
+  transform: translate(-20%, -15%);
+  animation: correctionFade 240ms var(--ease-out) forwards;
+}
+
+@keyframes correctionFade {
+  0% {
+    opacity: 0.95;
+    transform: translate(-20%, -15%) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-20%, -35%) scale(0.94);
+  }
+}
+
+.emptyPrompt {
+  margin: 0 0 var(--space-1);
+  font-family: var(--font-sans);
+  font-size: clamp(0.8125rem, 2.2vw, 0.875rem);
+  color: var(--paper-ink-muted);
+  pointer-events: none;
+  user-select: none;
+}
+
+.emptyStartOverlay {
+  position: absolute;
+  left: 0;
+  top: 0;
+  margin: 0;
+  font-family: var(--font-typewriter);
+  line-height: 1.68;
+  letter-spacing: 0.01em;
+  color: var(--paper-ink-secondary);
+  opacity: 0.82;
+  pointer-events: none;
+  user-select: none;
+  z-index: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .correctionMark {
+    animation-duration: 1ms;
+  }
+}

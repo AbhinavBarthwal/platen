@@ -1,0 +1,162 @@
+.head {
+  position: absolute;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  height: 26px;
+  min-width: 58px;
+  padding: 0 14px;
+  border-radius: var(--radius-pill);
+  background: var(--carriage-pill-bg);
+  color: var(--carriage-pill-fg);
+  border: 1px solid var(--carriage-border);
+  box-shadow:
+    0 4px 12px rgba(0, 0, 0, 0.18),
+    inset 0 1px 0 rgba(255, 255, 255, 0.65);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  user-select: none;
+  pointer-events: none;
+  transition:
+    left 85ms var(--ease-out),
+    background var(--duration-theme) var(--ease-out),
+    color var(--duration-theme) var(--ease-out),
+    box-shadow var(--duration-theme) var(--ease-out);
+}
+
+.returning {
+  transition:
+    left 230ms cubic-bezier(0.2, 1.08, 0.34, 1),
+    background var(--duration-theme) var(--ease-out),
+    color var(--duration-theme) var(--ease-out),
+    box-shadow var(--duration-theme) var(--ease-out);
+}
+
+/* Upright miniature "T" typebar guide rising from top center of the pill */
+.strikerArm {
+  position: absolute;
+  bottom: calc(100% - 2px);
+  left: 50%;
+  transform: translate(-50%, 0);
+  width: 22px;
+  height: 17px;
+  border-top-left-radius: 6px;
+  border-top-right-radius: 6px;
+  background: var(--carriage-pill-bg);
+  border: 1px solid var(--carriage-border);
+  border-bottom: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 -2px 6px rgba(0, 0, 0, 0.08);
+  transform-origin: center bottom;
+}
+
+.strikerHitA {
+  animation: strikerSnapA 85ms var(--ease-out);
+}
+
+.strikerHitB {
+  animation: strikerSnapB 85ms var(--ease-out);
+}
+
+@keyframes strikerSnapA {
+  0% {
+    transform: translate(-50%, -6px) scaleY(1.16);
+  }
+  100% {
+    transform: translate(-50%, 0) scaleY(1);
+  }
+}
+
+@keyframes strikerSnapB {
+  0% {
+    transform: translate(-50%, -6px) scaleY(1.16);
+  }
+  100% {
+    transform: translate(-50%, 0) scaleY(1);
+  }
+}
+
+.dots {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.dot {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background-color: currentColor;
+  opacity: 0.45;
+}
+
+.dot:first-child {
+  opacity: 0.9;
+}
+
+.jammed {
+  border-color: var(--accent-primary);
+}
+
+:global([data-theme='night']) .head {
+  box-shadow:
+    0 -6px 18px rgba(255, 201, 138, 0.36),
+    0 4px 14px rgba(0, 0, 0, 0.52),
+    inset 0 1px 0 rgba(255, 201, 138, 0.36);
+}
+
+:global([data-theme='night']) .strikerArm {
+  box-shadow: 0 -6px 14px rgba(255, 201, 138, 0.45);
+}
+
+.jamShaking {
+  animation: headJam 260ms var(--ease-out);
+}
+
+@keyframes headJam {
+  0%,
+  100% {
+    transform: translate(-50%, -50%);
+  }
+  20% {
+    transform: translate(calc(-50% - 6px), -50%);
+  }
+  45% {
+    transform: translate(calc(-50% + 6px), -50%);
+  }
+  70% {
+    transform: translate(calc(-50% - 3px), -50%);
+  }
+}
+
+@media (max-width: 340px) {
+  .head {
+    height: 22px;
+    min-width: 50px;
+    padding: 0 10px;
+  }
+
+  .strikerArm {
+    width: 19px;
+    height: 15px;
+  }
+
+  .dots {
+    gap: 4px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .head,
+  .returning {
+    transition-duration: 1ms;
+  }
+
+  .strikerHitA,
+  .strikerHitB,
+  .jamShaking {
+    animation: none;
+  }
+}

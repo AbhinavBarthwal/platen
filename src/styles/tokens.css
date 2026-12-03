@@ -1,0 +1,188 @@
+/* Design Tokens for Platen */
+
+:root {
+  /* Core brand palette */
+  --palette-cream: #F6EFE6;
+  --palette-lilac: #E9D9E6;
+  --palette-grey: #E6E4E1;
+  --palette-ink-blue: #DCE4EE;
+  --palette-ink: #1F1A1E;
+  --palette-night-plum: #120D14;
+  --palette-lamp-amber: #FFC98A;
+  --palette-accent-rust: #B5533C;
+  --palette-accent-rust-text: #9C3F2A;
+
+  /* Paper colour aliases (used by Style selector & PNG export) */
+  --paper-cream-bg: #F6EFE6;
+  --paper-cream-edge: #E5DBCE;
+  --paper-lilac-bg: #E9D9E6;
+  --paper-lilac-edge: #D7C2D3;
+  --paper-grey-bg: #E6E4E1;
+  --paper-grey-edge: #D2CFCA;
+  --paper-ink-blue-bg: #DCE4EE;
+  --paper-ink-blue-edge: #C6D1E0;
+
+  /* Typography — strictly two families + OS emoji/non-Latin fallbacks */
+  --font-typewriter: 'Special Elite', 'Courier New', ui-monospace, monospace,
+    'Apple Color Emoji', 'Segoe UI Emoji', 'Noto Color Emoji';
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto,
+    sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji';
+
+  /* Spacing scale: 4 / 8 / 12 / 16 / 24 / 32 / 48 */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+
+  /* Radii */
+  --radius-paper-top: 24px;
+  --radius-card: 16px;
+  --radius-pill: 9999px;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --duration-fast: 120ms;
+  --duration-medium: 240ms;
+  --duration-theme: 400ms;
+
+  /* Layout metrics */
+  --sheet-max-width: 620px;
+  --z-paper: 10;
+  --z-lamp: 20;
+  --z-rod: 30;
+  --z-toolbar: 40;
+  --z-popover: 50;
+}
+
+/* Day Theme (Default) — verified WCAG AA contrast */
+:root,
+[data-theme='day'] {
+  --bg-canvas: #EFE8DF;
+  --bg-surface: #FAF6F0;
+  --bg-surface-elevated: rgba(250, 246, 240, 0.92);
+  --bg-paper: var(--palette-cream);
+  --border-subtle: rgba(31, 26, 30, 0.12);
+  --border-strong: rgba(31, 26, 30, 0.24);
+
+  --text-primary: #1F1A1E;
+  --text-secondary: #4D434A;
+  --text-muted: #5E545B;
+  --text-on-accent: #FFFFFF;
+
+  /* Paper ink tokens (stay dark even in Night mode inside the warm light cone) */
+  --paper-ink-primary: #1F1A1E;
+  --paper-ink-secondary: #4D434A;
+  --paper-ink-muted: #5E545B;
+  --paper-ribbon-red: #8F3420;
+
+  --accent-primary: #B5533C;
+  --accent-primary-hover: #9C3F2A;
+  --accent-text: #9C3F2A;
+  --ribbon-red: #8F3420;
+  --warning-amber: #8A5300;
+  --warning-bg: rgba(181, 83, 60, 0.12);
+
+  --rod-metal: linear-gradient(180deg, #4B4349 0%, #241E22 100%);
+  --rod-cap: #1F1A1E;
+  --carriage-bg: #2A2328;
+  --carriage-fg: #F6EFE6;
+  --carriage-pill-bg: linear-gradient(180deg, #FAF4F0 0%, #EADED6 100%);
+  --carriage-pill-fg: #1F1A1E;
+  --carriage-border: rgba(31, 26, 30, 0.22);
+
+  /* Apple-style Liquid Glass (Day) */
+  --glass-bg: rgba(255, 252, 249, 0.48);
+  --glass-sheen: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.72) 0%,
+    rgba(255, 255, 255, 0.14) 48%,
+    rgba(255, 255, 255, 0.36) 100%
+  );
+  --glass-border: rgba(255, 255, 255, 0.65);
+  --glass-droplet: rgba(255, 255, 255, 0.62);
+  --glass-shadow:
+    0 12px 32px rgba(31, 26, 30, 0.12),
+    0 2px 6px rgba(31, 26, 30, 0.06),
+    inset 0 1px 0 rgba(255, 255, 255, 0.85),
+    inset 0 -1px 1px rgba(31, 26, 30, 0.06);
+
+  --shadow-paper: 0 12px 34px rgba(31, 26, 30, 0.08),
+    0 1px 3px rgba(31, 26, 30, 0.05);
+  --shadow-pill: 0 8px 24px rgba(31, 26, 30, 0.1),
+    0 1px 2px rgba(31, 26, 30, 0.06);
+
+  --focus-ring: #9C3F2A;
+  --lamp-glow: transparent;
+}
+
+/* Night Theme — Near-black plum + warm lamp amber */
+[data-theme='night'] {
+  --bg-canvas: #120D14;
+  --bg-surface: #1B141E;
+  --bg-surface-elevated: rgba(29, 22, 33, 0.92);
+  --bg-paper: #19131C;
+  --border-subtle: rgba(255, 201, 138, 0.14);
+  --border-strong: rgba(255, 201, 138, 0.28);
+
+  --text-primary: #F4EDE4;
+  --text-secondary: #D4C8C0;
+  --text-muted: #B0A3AE;
+  --text-on-accent: #120D14;
+
+  /* Paper ink tokens inside Night mode's warm lamplit cone */
+  --paper-ink-primary: #1A1419;
+  --paper-ink-secondary: #382E36;
+  --paper-ink-muted: #4A3E48;
+  --paper-ribbon-red: #8B2B18;
+
+  --accent-primary: #FFC98A;
+  --accent-primary-hover: #FFD7A8;
+  --accent-text: #FFC98A;
+  --ribbon-red: #FF9C84;
+  --warning-amber: #FFC98A;
+  --warning-bg: rgba(255, 201, 138, 0.14);
+
+  --rod-metal: linear-gradient(180deg, #4B3E50 0%, #241D28 100%);
+  --rod-cap: #312836;
+  --carriage-bg: #2B222F;
+  --carriage-fg: #FFC98A;
+  --carriage-pill-bg: linear-gradient(180deg, #322737 0%, #1F1723 100%);
+  --carriage-pill-fg: #FFC98A;
+  --carriage-border: rgba(255, 201, 138, 0.32);
+
+  /* Apple-style Liquid Glass (Night) */
+  --glass-bg: rgba(38, 29, 43, 0.52);
+  --glass-sheen: linear-gradient(
+    135deg,
+    rgba(255, 232, 204, 0.24) 0%,
+    rgba(255, 255, 255, 0.04) 50%,
+    rgba(255, 201, 138, 0.14) 100%
+  );
+  --glass-border: rgba(255, 224, 186, 0.22);
+  --glass-droplet: rgba(255, 214, 165, 0.16);
+  --glass-shadow:
+    0 16px 38px rgba(0, 0, 0, 0.55),
+    0 2px 8px rgba(0, 0, 0, 0.35),
+    inset 0 1px 0 rgba(255, 232, 204, 0.28),
+    inset 0 -1px 1px rgba(0, 0, 0, 0.45);
+
+  --shadow-paper: 0 18px 48px rgba(0, 0, 0, 0.65),
+    0 1px 4px rgba(0, 0, 0, 0.45);
+  --shadow-pill: 0 12px 32px rgba(0, 0, 0, 0.6),
+    0 0 0 1px rgba(255, 201, 138, 0.14);
+
+  --focus-ring: #FFC98A;
+  --lamp-glow: rgba(255, 201, 138, 0.22);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration-fast: 1ms;
+    --duration-medium: 1ms;
+    --duration-theme: 1ms;
+  }
+}

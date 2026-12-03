@@ -1,0 +1,225 @@
+.toolbarWrap {
+  display: flex;
+  justify-content: center;
+  padding: var(--space-2) clamp(8px, 3vw, 16px)
+    max(clamp(10px, 2.2dvh, 20px), env(safe-area-inset-bottom));
+  flex-shrink: 0;
+  z-index: var(--z-toolbar);
+  transition:
+    opacity var(--duration-medium) var(--ease-out),
+    transform var(--duration-medium) var(--ease-spring);
+}
+
+.hidden {
+  opacity: 0;
+  transform: translateY(14px) scale(0.96);
+  pointer-events: none;
+}
+
+/*
+ * Apple Liquid Glass capsule: translucent refractive backdrop, symmetric inner
+ * rim spacing, pointer-reactive light sheen, and exact layout-locked droplets.
+ */
+.liquidPill {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  max-width: 100%;
+  padding: 6px;
+  gap: clamp(0px, 0.4vw, 2px);
+  border-radius: var(--radius-pill);
+  background-color: var(--glass-bg);
+  background-image: var(--glass-sheen);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow);
+  backdrop-filter: blur(26px) saturate(190%);
+  -webkit-backdrop-filter: blur(26px) saturate(190%);
+  transition:
+    background-color var(--duration-theme) var(--ease-out),
+    border-color var(--duration-theme) var(--ease-out),
+    box-shadow var(--duration-theme) var(--ease-out);
+}
+
+.glassSpecular {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: radial-gradient(
+    96px 46px at var(--glass-mx, 50%) var(--glass-my, 20%),
+    rgba(255, 255, 255, 0.44) 0%,
+    rgba(255, 255, 255, 0.08) 55%,
+    transparent 100%
+  );
+  opacity: 0.65;
+  transition: opacity 200ms var(--ease-out);
+}
+
+:global([data-theme='night']) .glassSpecular {
+  background: radial-gradient(
+    96px 46px at var(--glass-mx, 50%) var(--glass-my, 20%),
+    rgba(255, 214, 165, 0.24) 0%,
+    rgba(255, 201, 138, 0.06) 55%,
+    transparent 100%
+  );
+}
+
+/* Persistent glass pill behind currently open drawer button */
+.activePill {
+  position: absolute;
+  top: 0;
+  left: 0;
+  border-radius: var(--radius-pill);
+  background-color: var(--accent-primary);
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    transform 260ms cubic-bezier(0.32, 1.32, 0.54, 1),
+    width 220ms cubic-bezier(0.32, 1.32, 0.54, 1),
+    opacity 150ms var(--ease-out);
+}
+
+.activePillVisible {
+  opacity: 0.22;
+}
+
+/* Sliding liquid lens droplet behind hovered or focused icon */
+.glassDroplet {
+  position: absolute;
+  top: 0;
+  left: 0;
+  border-radius: var(--radius-pill);
+  background: var(--glass-droplet);
+  border: 1px solid rgba(255, 255, 255, 0.52);
+  box-shadow:
+    0 2px 8px rgba(31, 26, 30, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.78);
+  backdrop-filter: blur(10px) brightness(1.08);
+  -webkit-backdrop-filter: blur(10px) brightness(1.08);
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    transform 260ms cubic-bezier(0.32, 1.32, 0.54, 1),
+    width 220ms cubic-bezier(0.32, 1.32, 0.54, 1),
+    height 220ms cubic-bezier(0.32, 1.32, 0.54, 1),
+    opacity 150ms var(--ease-out);
+}
+
+.glassDropletVisible {
+  opacity: 1;
+}
+
+:global([data-theme='night']) .glassDroplet {
+  border-color: rgba(255, 214, 165, 0.26);
+  box-shadow:
+    0 3px 12px rgba(0, 0, 0, 0.38),
+    inset 0 1px 0 rgba(255, 224, 186, 0.28);
+}
+
+.toolBtn {
+  position: relative;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: clamp(36px, 11vw, 44px);
+  height: clamp(36px, 10vw, 44px);
+  border-radius: var(--radius-pill);
+  border: none;
+  background: transparent;
+  color: var(--text-secondary);
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: color var(--duration-fast) var(--ease-out);
+}
+
+.toolBtn svg {
+  transition: transform 200ms cubic-bezier(0.32, 1.45, 0.54, 1);
+}
+
+.toolBtn:hover {
+  color: var(--text-primary);
+}
+
+.toolBtn:hover svg {
+  transform: scale(1.1);
+}
+
+.toolBtn:active svg {
+  transform: scale(0.88);
+}
+
+.toolBtn[aria-pressed='true'] {
+  color: var(--accent-text);
+}
+
+.divider {
+  position: relative;
+  z-index: 2;
+  width: 1px;
+  height: 20px;
+  margin: 0 clamp(3px, 0.8vw, 6px);
+  background-color: var(--border-strong);
+  opacity: 0.45;
+  flex-shrink: 0;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .liquidPill[data-suppress-tooltips='false'] .toolBtn[data-tooltip]::after {
+    content: attr(data-tooltip);
+    position: absolute;
+    bottom: calc(100% + 14px);
+    left: 50%;
+    transform: translateX(-50%) translateY(4px);
+    padding: 4px 10px;
+    border-radius: var(--radius-pill);
+    background-color: var(--carriage-bg);
+    color: var(--carriage-fg);
+    font-family: var(--font-sans);
+    font-size: 0.75rem;
+    font-weight: 500;
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.16);
+    transition:
+      opacity var(--duration-fast) var(--ease-out),
+      transform var(--duration-fast) var(--ease-spring);
+  }
+
+  .liquidPill[data-suppress-tooltips='false'] .toolBtn[data-tooltip]:hover::after,
+  .liquidPill[data-suppress-tooltips='false'] .toolBtn[data-tooltip]:focus-visible::after {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+}
+
+@media (max-height: 460px) {
+  .toolbarWrap {
+    padding: 2px clamp(8px, 3vw, 16px)
+      max(6px, env(safe-area-inset-bottom));
+  }
+
+  .liquidPill {
+    padding: 4px;
+  }
+
+  .toolBtn {
+    height: 36px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .liquidPill,
+  .activePill,
+  .glassDroplet,
+  .toolBtn,
+  .toolBtn svg {
+    transition-duration: 1ms;
+  }
+
+  .toolBtn:hover svg,
+  .toolBtn:active svg {
+    transform: none;
+  }
+}

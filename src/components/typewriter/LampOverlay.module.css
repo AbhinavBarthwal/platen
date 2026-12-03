@@ -1,0 +1,76 @@
+@property --lamp-x {
+  syntax: '<percentage>';
+  inherits: true;
+  initial-value: 10%;
+}
+
+.lampOverlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 4;
+  opacity: 0;
+  border-top-left-radius: inherit;
+  border-top-right-radius: inherit;
+  overflow: hidden;
+  transition: opacity var(--duration-theme) var(--ease-out);
+  will-change: opacity;
+}
+
+.active {
+  opacity: 1;
+}
+
+/*
+ * Sharp-yet-feathered upward beam projecting from the carriage head.
+ * Inside the beam, alpha -> 0 reveals the warm lit paper & crisp ink;
+ * outside the beam, deep plum darkness envelops the rest of the sheet.
+ */
+.darknessCone {
+  position: absolute;
+  inset: 0;
+  transition: --lamp-x 95ms var(--ease-out);
+  background:
+    radial-gradient(
+      min(68vw, 390px) min(48dvh, 250px) at
+        var(--lamp-x, 10%) calc(100% - 14px),
+      rgba(255, 201, 138, 0) 0%,
+      rgba(20, 14, 24, 0.1) 46%,
+      rgba(15, 10, 18, 0.72) 76%,
+      rgba(13, 9, 16, 0.94) 100%
+    ),
+    conic-gradient(
+      from 322deg at var(--lamp-x, 10%) calc(100% + 14px),
+      rgba(14, 9, 17, 0.82) 0deg,
+      rgba(14, 9, 17, 0.12) 14deg,
+      rgba(255, 201, 138, 0) 24deg,
+      rgba(255, 201, 138, 0) 52deg,
+      rgba(14, 9, 17, 0.12) 62deg,
+      rgba(14, 9, 17, 0.82) 78deg,
+      rgba(13, 9, 16, 0.95) 110deg,
+      rgba(13, 9, 16, 0.95) 285deg,
+      rgba(14, 9, 17, 0.82) 360deg
+    );
+}
+
+/* Warm amber filament wash along the active cone base */
+.amberBloom {
+  position: absolute;
+  inset: 0;
+  transition: --lamp-x 95ms var(--ease-out);
+  background: radial-gradient(
+    min(50vw, 260px) min(32dvh, 180px) at
+      var(--lamp-x, 10%) calc(100% - 6px),
+    rgba(255, 201, 138, 0.34) 0%,
+    rgba(255, 201, 138, 0.14) 48%,
+    transparent 85%
+  );
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lampOverlay,
+  .darknessCone,
+  .amberBloom {
+    transition-duration: 1ms;
+  }
+}
