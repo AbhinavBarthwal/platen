@@ -1,0 +1,133 @@
+.stack {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  overflow: clip;
+  background: var(--desk-bg);
+}
+
+.layer {
+  position: absolute;
+  inset: 0;
+}
+
+.enter_push {
+  z-index: 2;
+  animation: inFromRight 440ms cubic-bezier(0.22, 0.88, 0.24, 1) both;
+  box-shadow: -10px 0 28px rgba(0, 0, 0, 0.16);
+}
+
+.exit_push {
+  z-index: 1;
+  animation: outToLeft 440ms cubic-bezier(0.22, 0.88, 0.24, 1) both;
+}
+
+.enter_pop {
+  z-index: 1;
+  animation: inFromLeft 440ms cubic-bezier(0.22, 0.88, 0.24, 1) both;
+}
+
+.exit_pop {
+  z-index: 2;
+  animation: outToRight 440ms cubic-bezier(0.22, 0.88, 0.24, 1) both;
+  box-shadow: -10px 0 28px rgba(0, 0, 0, 0.16);
+}
+
+.exit_push::after,
+.enter_pop::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: #000;
+  pointer-events: none;
+  z-index: 100;
+}
+
+.exit_push::after {
+  animation: dimIn 440ms ease-out both;
+}
+
+.enter_pop::after {
+  animation: dimOut 440ms ease-out both;
+}
+
+@keyframes inFromRight {
+  from {
+    transform: translate3d(100%, 0, 0);
+  }
+  to {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes outToLeft {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-28%, 0, 0);
+  }
+}
+
+@keyframes inFromLeft {
+  from {
+    transform: translate3d(-28%, 0, 0);
+  }
+  to {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes outToRight {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(100%, 0, 0);
+  }
+}
+
+@keyframes dimIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 0.1;
+  }
+}
+
+@keyframes dimOut {
+  from {
+    opacity: 0.1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+/* Counter-motion that keeps the shared carriage rod still while pages slide */
+:global(.rodCounter-enter_push) {
+  animation: counterInFromRight 440ms cubic-bezier(0.22, 0.88, 0.24, 1) both;
+}
+
+:global(.rodCounter-enter_pop) {
+  animation: counterInFromLeft 440ms cubic-bezier(0.22, 0.88, 0.24, 1) both;
+}
+
+@keyframes counterInFromRight {
+  from {
+    transform: translate3d(-100%, 0, 0);
+  }
+  to {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes counterInFromLeft {
+  from {
+    transform: translate3d(28%, 0, 0);
+  }
+  to {
+    transform: translate3d(0, 0, 0);
+  }
+}

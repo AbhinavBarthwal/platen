@@ -1,0 +1,136 @@
+.lamp {
+  position: absolute;
+  inset: 0;
+  z-index: 14;
+  pointer-events: none;
+  overflow: hidden;
+  mix-blend-mode: multiply;
+  opacity: 0;
+  clip-path: inset(var(--paper-top, 0px) 0 0 0 round var(--sheet-radius) var(--sheet-radius) 0 0);
+  transition: opacity 320ms ease-out;
+}
+
+.on {
+  opacity: 1;
+}
+
+.shade {
+  position: absolute;
+  inset: 0;
+  background: var(--lamp-shade);
+}
+
+.beamPos {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 0;
+  height: 0;
+  transition: transform 75ms cubic-bezier(0.25, 0.9, 0.3, 1);
+  will-change: transform;
+}
+
+.returning {
+  transition: transform 250ms cubic-bezier(0.2, 1.12, 0.34, 1);
+}
+
+.gliding {
+  transition: transform 560ms cubic-bezier(0.32, 1.1, 0.42, 1);
+}
+
+.beam {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  transform-origin: 50% 100%;
+  translate: -50% 0;
+  background: radial-gradient(
+    farthest-side at 50% 100%,
+    var(--lamp-light-core) 0%,
+    var(--lamp-light-mid) 34%,
+    color-mix(in srgb, var(--lamp-light-mid) 70%, var(--lamp-shade)) 62%,
+    color-mix(in srgb, var(--lamp-light-mid) 25%, var(--lamp-shade)) 84%,
+    var(--lamp-shade) 100%
+  );
+  -webkit-mask-image: conic-gradient(
+    from -57deg at 50% 100%,
+    transparent 0deg,
+    #000 8deg,
+    #000 106deg,
+    transparent 114deg,
+    transparent 360deg
+  );
+  mask-image: conic-gradient(
+    from -57deg at 50% 100%,
+    transparent 0deg,
+    #000 8deg,
+    #000 106deg,
+    transparent 114deg,
+    transparent 360deg
+  );
+  opacity: 0;
+  scale: 0.1 0.04;
+  transition:
+    opacity 160ms ease-out,
+    scale 200ms ease-in;
+}
+
+/* Soft warm pool right at the bulb */
+.halo {
+  position: absolute;
+  left: -46px;
+  top: -30px;
+  width: 92px;
+  height: 52px;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, var(--lamp-light-core) 0%, transparent 100%);
+  opacity: 0;
+  transition: opacity 200ms ease-out;
+}
+
+.on .beam {
+  opacity: 1;
+  scale: 1 1;
+  animation: beamOn 760ms 260ms both;
+}
+
+.on .halo {
+  opacity: 0.9;
+  transition-delay: 240ms;
+}
+
+@keyframes beamOn {
+  0% {
+    opacity: 0;
+    scale: 0.12 0.05;
+    animation-timing-function: steps(1, end);
+  }
+  10% {
+    opacity: 0.7;
+    scale: 0.2 0.12;
+  }
+  18% {
+    opacity: 0.15;
+  }
+  26% {
+    opacity: 0.85;
+    scale: 0.3 0.22;
+    animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  100% {
+    opacity: 1;
+    scale: 1 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lamp,
+  .beam,
+  .beamPos {
+    transition-duration: 1ms;
+  }
+
+  .on .beam {
+    animation: none;
+  }
+}

@@ -1,181 +1,137 @@
+.root {
+  position: absolute;
+  inset: 0;
+}
+
 .workspace {
-  position: relative;
-  height: 100dvh;
-  width: 100%;
-  padding-left: env(safe-area-inset-left);
-  padding-right: env(safe-area-inset-right);
-  display: flex;
-  flex-direction: column;
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
   overflow: hidden;
+  overflow: clip;
   overscroll-behavior: none;
+  touch-action: manipulation;
+  background-color: var(--sheet-color);
+  transition: background-color 380ms ease-out;
 }
 
-.stage {
-  flex: 1;
-  min-height: 0;
-  width: 100%;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: flex-start;
-  padding: clamp(8px, 2.5dvh, 22px) clamp(10px, 3.2vw, 24px)
-    clamp(6px, 2dvh, 18px);
+:global([data-theme='night']) .workspace {
+  background-color: var(--sheet-unfocused-bg);
 }
 
-.typewriterColumn {
-  position: relative;
-  width: 100%;
-  max-width: var(--sheet-max-width);
-  height: 100%;
-  max-height: clamp(200px, 52dvh, 520px);
-  min-height: 0;
-  display: flex;
-  flex-direction: column;
-  align-items: stretch;
-  perspective: 1200px;
+/* Big screens: the sheet sits on a blotter instead of filling the glass */
+.workspace.wide {
+  background-color: var(--blotter);
 }
 
-@media (min-width: 768px) and (min-height: 620px) {
-  .stage {
-    justify-content: center;
-  }
+/* Desk shows around the paper once the sheet rolls in for writing */
+.workspace.focused {
+  background-color: var(--desk-bg);
+}
 
-  .typewriterColumn {
-    max-height: clamp(360px, 64dvh, 580px);
+.machine {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  width: var(--machine-w, min(100%, var(--machine-max)));
+  margin: 0 auto;
+}
+
+.firstLine {
+  position: absolute;
+  left: 50%;
+  z-index: 13;
+  translate: -50% 0;
+  margin: 0;
+  padding: 6px 10px;
+  border: 0;
+  background: transparent;
+  font-family: var(--font-typewriter);
+  font-size: 10.5px;
+  letter-spacing: 0.02em;
+  color: var(--paper-ink-primary);
+  opacity: 0.62;
+  cursor: pointer;
+  white-space: nowrap;
+  -webkit-tap-highlight-color: transparent;
+  animation: fadeIn 500ms 120ms ease-out both;
+}
+
+.firstLine:hover {
+  opacity: 0.9;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
   }
 }
 
-/* When mobile keyboard is open or screen is short, use full available stage height */
-@media (max-height: 540px) {
-  .stage {
-    justify-content: flex-end;
-    padding: 2px clamp(8px, 3vw, 20px) 4px;
-  }
+.flowerHost {
+  position: absolute;
+  left: 0;
+  right: 0;
+  z-index: 16;
+  pointer-events: none;
+  overflow: hidden;
+}
 
-  .typewriterColumn {
-    max-height: 100%;
-  }
+.rodHolder {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 30;
+  pointer-events: none;
 }
 
 .jamBanner {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-2);
-  padding: var(--space-2) var(--space-2) var(--space-2) var(--space-3);
-  margin-top: var(--space-3);
-  border-radius: var(--radius-card);
-  background-color: var(--bg-surface-elevated);
-  border: 1px solid var(--accent-primary);
-  color: var(--text-primary);
-  font-size: clamp(0.8125rem, 2.3vw, 0.875rem);
-  font-weight: 500;
-  box-shadow: var(--shadow-pill);
-  flex-shrink: 0;
-}
-
-.newPageBtn {
-  min-height: 32px;
-  padding: 0 var(--space-3);
-  border-radius: var(--radius-pill);
-  border: none;
-  background-color: var(--accent-primary);
-  color: var(--text-on-accent);
-  font-size: 0.8125rem;
-  font-weight: 600;
-  cursor: pointer;
-  flex-shrink: 0;
-  transition: background-color var(--duration-fast) var(--ease-out);
-}
-
-.newPageBtn:hover {
-  background-color: var(--accent-primary-hover);
-}
-
-.topAlerts {
-  position: fixed;
+  position: absolute;
   left: 50%;
-  bottom: calc(max(76px, 11.5dvh) + env(safe-area-inset-bottom));
-  transform: translateX(-50%);
-  width: min(94vw, 440px);
+  z-index: 35;
+  translate: -50% 0;
   display: flex;
-  flex-direction: column;
   align-items: center;
-  gap: 6px;
-  z-index: var(--z-popover);
-  pointer-events: none;
+  gap: 10px;
+  padding: 6px 6px 6px 14px;
+  border-radius: 999px;
+  background: var(--carriage-bg);
+  color: var(--carriage-fg);
+  font-family: var(--font-typewriter);
+  font-size: 12px;
+  white-space: nowrap;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.22);
+  animation: fadeIn 260ms ease-out both;
 }
 
-@media (max-height: 540px) {
-  .topAlerts {
-    bottom: auto;
-    top: calc(max(46px, env(safe-area-inset-top)) + 4px);
-  }
+.jamBanner button {
+  border: 0;
+  border-radius: 999px;
+  padding: 5px 12px;
+  background: var(--accent-primary);
+  color: var(--text-on-accent);
+  font: inherit;
+  cursor: pointer;
 }
 
 .toast {
-  max-width: 100%;
-  padding: var(--space-2) var(--space-4);
-  border-radius: var(--radius-pill);
-  background-color: var(--carriage-bg);
+  position: fixed;
+  left: 50%;
+  top: calc(62px + env(safe-area-inset-top));
+  z-index: 60;
+  translate: -50% 0;
+  max-width: min(92vw, 420px);
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: var(--carriage-bg);
   color: var(--carriage-fg);
-  font-size: 0.8125rem;
-  font-weight: 500;
+  font-family: var(--font-typewriter);
+  font-size: 12px;
   text-align: center;
-  box-shadow: var(--shadow-pill);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.22);
   pointer-events: none;
-}
-
-.soundHint {
-  max-width: 100%;
-  padding: 6px 8px 6px var(--space-4);
-  border-radius: var(--radius-pill);
-  background-color: var(--bg-surface-elevated);
-  border: 1px solid var(--border-strong);
-  box-shadow: var(--shadow-pill);
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-2);
-  font-size: 0.8125rem;
-  color: var(--text-secondary);
-  pointer-events: auto;
-}
-
-.hintEnableBtn {
-  min-height: 28px;
-  padding: 0 var(--space-3);
-  border-radius: var(--radius-pill);
-  border: none;
-  background-color: var(--accent-primary);
-  color: var(--text-on-accent);
-  font-size: 0.75rem;
-  font-weight: 600;
-  cursor: pointer;
-  white-space: nowrap;
-}
-
-.hintDismissBtn {
-  width: 28px;
-  height: 28px;
-  border-radius: 50%;
-  border: none;
-  background: transparent;
-  color: var(--text-muted);
-  font-size: 1rem;
-  line-height: 1;
-  cursor: pointer;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-}
-
-@media (max-height: 460px) {
-  .stage {
-    padding: 2px clamp(8px, 3vw, 20px) 4px;
-  }
-
-  .typewriterColumn {
-    max-height: 100%;
-  }
+  animation: fadeIn 200ms ease-out both;
 }

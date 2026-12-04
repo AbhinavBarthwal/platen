@@ -1,4 +1,5 @@
 .popover {
+  font-family: var(--font-typewriter);
   position: fixed;
   left: 50%;
   bottom: calc(max(76px, 11dvh) + env(safe-area-inset-bottom));
@@ -38,7 +39,8 @@
 .popoverTitle {
   margin: 0;
   font-size: 0.9375rem;
-  font-weight: 600;
+  font-weight: 400;
+  letter-spacing: 0.02em;
 }
 
 .closeBtn {

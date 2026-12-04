@@ -1,0 +1,326 @@
+.platen {
+  position: absolute;
+  left: 0;
+  right: 0;
+  z-index: 12;
+  font-family: var(--font-typewriter);
+  font-size: var(--type-size, 17px);
+}
+
+.viewport {
+  position: absolute;
+  inset: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+.viewport::-webkit-scrollbar {
+  display: none;
+}
+
+.spacer {
+  width: 100%;
+  pointer-events: none;
+}
+
+.column {
+  position: relative;
+  width: calc(var(--cols, 20) * 1ch + 0.5ch);
+  margin-left: max(10px, calc(50% - (var(--cols, 20) * 0.5ch) - 0.25ch - 0.45em));
+  will-change: transform;
+}
+
+.stack {
+  position: relative;
+  display: grid;
+  width: 100%;
+  cursor: text;
+}
+
+.mirror,
+.input {
+  grid-area: 1 / 1;
+  width: 100%;
+  min-height: 1.12em;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  font-family: var(--font-typewriter);
+  font-size: 1em;
+  line-height: 1.12;
+  letter-spacing: 0;
+  font-kerning: none;
+  font-variant-ligatures: none;
+  font-feature-settings: 'kern' 0, 'liga' 0, 'calt' 0;
+  white-space: pre-wrap;
+  overflow-wrap: break-word;
+  word-break: normal;
+  tab-size: 4;
+  text-transform: none;
+}
+
+.mirror {
+  position: relative;
+  color: var(--ribbon-ink, var(--paper-ink-primary));
+  /* Ribbon ink sits slightly heavier than the raw face, like the app */
+  -webkit-text-stroke: 0.22px currentColor;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.input {
+  position: relative;
+  z-index: 2;
+  display: block;
+  background: transparent;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  caret-color: transparent;
+  resize: none;
+  overflow: hidden;
+  outline: none;
+  border-radius: 0;
+  appearance: none;
+  -webkit-appearance: none;
+}
+
+.input::selection {
+  background-color: rgba(181, 83, 60, 0.22);
+  color: transparent;
+}
+
+:global([data-theme='night']) .input::selection {
+  background-color: rgba(255, 201, 138, 0.3);
+}
+
+.cluster {
+  display: inline-block;
+  white-space: nowrap;
+  transform-origin: 50% 50%;
+}
+
+.longWord {
+  white-space: normal;
+  word-break: break-all;
+}
+
+.glyph {
+  display: inline-block;
+}
+
+.stamped {
+  animation: stamp 110ms cubic-bezier(0.2, 0.9, 0.3, 1);
+}
+
+@keyframes stamp {
+  0% {
+    scale: 1.22;
+    filter: blur(0.3px);
+  }
+  45% {
+    scale: 0.96;
+  }
+  100% {
+    scale: 1;
+    filter: none;
+  }
+}
+
+.heavyInk {
+  text-shadow: 0 0 0.7px color-mix(in srgb, currentColor 45%, transparent);
+}
+
+.doubleStrike {
+  text-shadow: 1.1px 0.6px 0.3px color-mix(in srgb, currentColor 30%, transparent);
+}
+
+.struck {
+  text-decoration: line-through;
+  text-decoration-thickness: 1.6px;
+  opacity: 0.72;
+}
+
+/* Underscore cursor, sitting on the baseline under the next cell */
+.caret {
+  position: relative;
+  display: inline-block;
+  width: 0;
+  height: 0.7em;
+  vertical-align: baseline;
+}
+
+.underscore {
+  position: absolute;
+  left: 0.04em;
+  top: calc(100% + 0.06em);
+  width: 0.52em;
+  height: max(1.5px, 0.085em);
+  border-radius: 1px;
+  background: var(--ribbon-ink, var(--paper-ink-primary));
+  opacity: 0;
+}
+
+.caretOn .underscore {
+  opacity: 0.9;
+  animation: blink 1.06s steps(1, end) infinite;
+}
+
+.typing .caretOn .underscore {
+  animation: none;
+  opacity: 0.9;
+}
+
+@keyframes blink {
+  0%,
+  52% {
+    opacity: 0.9;
+  }
+  53%,
+  100% {
+    opacity: 0;
+  }
+}
+
+.placeholder {
+  position: absolute;
+  left: 0;
+  top: 0;
+  margin: 0;
+  line-height: 1.12;
+  color: var(--paper-ink-primary);
+  opacity: 0.46;
+  pointer-events: none;
+  user-select: none;
+  white-space: pre;
+  z-index: 1;
+  transition: opacity 180ms ease-out;
+}
+
+/* ——— Margin flowers ——— */
+.flowerHost {
+  position: absolute;
+  left: 0;
+  right: 0;
+  z-index: 16;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.flower {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 1.7em;
+  height: 1.45em;
+  transform-origin: 50% 100%;
+  color: #8F858C;
+}
+
+.flower svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.flower .stem {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 0.9;
+  stroke-linecap: round;
+}
+
+.flower .petals {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 0.9;
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
+}
+
+.flower .core {
+  fill: currentColor;
+  opacity: 0.55;
+}
+
+:global([data-theme='night']) .flower .stem {
+  stroke: #9E8B94;
+  opacity: 0.55;
+}
+
+:global([data-theme='night']) .flower .petals {
+  stroke: none;
+  filter: drop-shadow(0 0 2px rgba(255, 220, 200, 0.55));
+}
+
+:global([data-theme='night']) .flower .p1 {
+  fill: #F2A3C1;
+}
+
+:global([data-theme='night']) .flower .p2 {
+  fill: #FFF4EC;
+}
+
+:global([data-theme='night']) .flower .p3 {
+  fill: #F4A04E;
+}
+
+:global([data-theme='night']) .flower .core {
+  fill: #FFE2A8;
+  opacity: 1;
+}
+
+.grow .stem {
+  stroke-dasharray: 20;
+  stroke-dashoffset: 20;
+  animation: stemGrow 420ms 180ms cubic-bezier(0.3, 0.8, 0.4, 1) forwards;
+}
+
+.grow .petals,
+.grow .core {
+  transform: scale(0);
+  animation: bloom 380ms cubic-bezier(0.34, 1.6, 0.6, 1) forwards;
+}
+
+.grow .b1 {
+  animation-delay: 420ms;
+}
+
+.grow .b2 {
+  animation-delay: 500ms;
+}
+
+.grow .b3 {
+  animation-delay: 580ms;
+}
+
+@keyframes stemGrow {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes bloom {
+  to {
+    transform: scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stamped,
+  .grow .stem,
+  .grow .petals,
+  .grow .core {
+    animation: none;
+    stroke-dashoffset: 0;
+    transform: none;
+  }
+
+  .caretOn .underscore {
+    animation: none;
+  }
+}

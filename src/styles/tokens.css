@@ -1,5 +1,32 @@
 /* Design Tokens for Platen */
 
+/*
+ * Platen Mono — fixed-pitch cut of Special Elite (Apache-2.0, see
+ * src/assets/fonts/LICENSE-SpecialElite.txt). Every glyph sits in a 0.6em
+ * cell so lines wrap at an exact column count, like the native app.
+ */
+@font-face {
+  font-family: 'Platen Mono';
+  font-style: normal;
+  font-weight: 400;
+  font-display: block;
+  src: url('../assets/fonts/platen-mono-latin.woff') format('woff');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
+    U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193,
+    U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: 'Platen Mono';
+  font-style: normal;
+  font-weight: 400;
+  font-display: block;
+  src: url('../assets/fonts/platen-mono-latin-ext.woff') format('woff');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF,
+    U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0,
+    U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
 :root {
   /* Core brand palette */
   --palette-cream: #F6EFE6;
@@ -23,8 +50,8 @@
   --paper-ink-blue-edge: #C6D1E0;
 
   /* Typography — strictly two families + OS emoji/non-Latin fallbacks */
-  --font-typewriter: 'Special Elite', 'Courier New', ui-monospace, monospace,
-    'Apple Color Emoji', 'Segoe UI Emoji', 'Noto Color Emoji';
+  --font-typewriter: 'Platen Mono', 'Special Elite', 'Courier New', ui-monospace,
+    monospace, 'Apple Color Emoji', 'Segoe UI Emoji', 'Noto Color Emoji';
   --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto,
     sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji';
 
@@ -56,6 +83,19 @@
   --z-rod: 30;
   --z-toolbar: 40;
   --z-popover: 50;
+
+  /* Lamp colours live at root so the overlay can fade out after day returns */
+  --lamp-shade: #594853;
+  --lamp-light-core: #FFF6EF;
+  --lamp-light-mid: #FBE4DA;
+
+  /* Machine geometry (px) */
+  --machine-max: 560px;
+  --pill-w: 80px;
+  --pill-h: 32px;
+  --rod-h: 12px;
+  --striker-h: 24px;
+  --sheet-radius: 44px;
 }
 
 /* Day Theme (Default) — verified WCAG AA contrast */
@@ -117,6 +157,54 @@
 
   --focus-ring: #9C3F2A;
   --lamp-glow: transparent;
+
+  /* ——— Machine (app-faithful write surface) ——— */
+  --desk-bg: #141013;
+  --chrome-on-paper: #2B2429;
+  --chrome-on-desk: rgba(246, 238, 242, 0.92);
+  --chrome-muted-on-paper: rgba(43, 36, 41, 0.62);
+  --chrome-muted-on-desk: rgba(246, 238, 242, 0.7);
+  --sheet-unfocused-bg: var(--sheet-color, #F6EFE6);
+  --speck: rgba(44, 34, 40, 0.42);
+
+  --rod-body: linear-gradient(
+    180deg,
+    #6A6570 0%,
+    #3B3640 22%,
+    #221E25 55%,
+    #141116 78%,
+    #3A3540 100%
+  );
+  --rod-cap-body: linear-gradient(
+    180deg,
+    #4A4550 0%,
+    #26222A 30%,
+    #121014 70%,
+    #2E2A33 100%
+  );
+  --pill-top: #FFFEFD;
+  --pill-mid: #F6F0EE;
+  --pill-bottom: #E3DAD8;
+  --pill-border: rgba(40, 30, 36, 0.16);
+  --pill-shadow: 0 3px 7px rgba(20, 12, 18, 0.22), 0 1px 1px rgba(20, 12, 18, 0.18);
+  --led-1-idle: #D6CBCF;
+  --led-1-on: #E5483A;
+  --led-1-glow: rgba(229, 72, 58, 0.55);
+  --led-2: #2A2428;
+  --led-2-on: #2A2428;
+  --led-3: #A3979E;
+  --led-3-on: #E5483A;
+  --striker-ink: #2A2428;
+  --striker-cap-fill: #F4ECE9;
+
+  --toolbar-bg: rgba(255, 253, 251, 0.62);
+  --toolbar-border: rgba(255, 255, 255, 0.78);
+  --toolbar-icon: #2A2328;
+  --toolbar-shadow: 0 6px 18px rgba(31, 22, 28, 0.1), 0 1px 2px rgba(31, 22, 28, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+
+  --tabbar-rule: rgba(43, 36, 41, 0.12);
+  --blotter: #DDD3C7;
 }
 
 /* Night Theme — Near-black plum + warm lamp amber */
@@ -177,6 +265,43 @@
 
   --focus-ring: #FFC98A;
   --lamp-glow: rgba(255, 201, 138, 0.22);
+
+  /* ——— Machine (night lamp) ——— */
+  --desk-bg: #0B080B;
+  --chrome-on-paper: rgba(248, 238, 242, 0.9);
+  --chrome-on-desk: rgba(248, 238, 242, 0.9);
+  --chrome-muted-on-paper: rgba(248, 238, 242, 0.62);
+  --chrome-muted-on-desk: rgba(248, 238, 242, 0.62);
+  --sheet-unfocused-bg: #4C3E47;
+  --speck: rgba(44, 34, 40, 0.5);
+
+  --pill-top: #51454F;
+  --pill-mid: #3D333C;
+  --pill-bottom: #2A2229;
+  --pill-border: rgba(255, 226, 214, 0.1);
+  --pill-shadow: 0 3px 8px rgba(0, 0, 0, 0.5), 0 1px 1px rgba(0, 0, 0, 0.4);
+  --led-1-idle: #F3ECE6;
+  --led-1-on: #FFAE52;
+  --led-1-glow: rgba(255, 174, 82, 0.6);
+  --led-2: #FF7E45;
+  --led-2-on: #FF9A4F;
+  --led-3: #1A1419;
+  --led-3-on: #FFD08A;
+  --striker-ink: #161117;
+  --striker-cap-fill: #2C242B;
+
+  --toolbar-bg: rgba(255, 222, 234, 0.3);
+  --toolbar-border: rgba(255, 236, 242, 0.32);
+  --toolbar-icon: #FBF3F6;
+  --toolbar-shadow: 0 8px 24px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 240, 246, 0.35);
+
+  --tabbar-rule: rgba(248, 238, 242, 0.14);
+  --blotter: #241C22;
+
+  /* Multiply layer: outside the beam paper falls into plum shade */
+  --lamp-shade: #594853;
+  --lamp-light-core: #FFF6EF;
+  --lamp-light-mid: #FBE4DA;
 }
 
 @media (prefers-reduced-motion: reduce) {

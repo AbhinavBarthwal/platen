@@ -19,11 +19,11 @@ export default defineConfig({
         short_name: 'Platen',
         description:
           'Calm, distraction-free typewriter notes. 3,000 characters per sheet, moving carriage head, night lamplight, offline-first.',
-        start_url: '/write',
+        start_url: '/',
         scope: '/',
         display: 'standalone',
         theme_color: '#120D14',
-        background_color: '#EFE8DF',
+        background_color: '#F6EFE6',
         icons: [
           {
             src: '/icon-192.png',

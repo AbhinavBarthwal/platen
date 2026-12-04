@@ -29,12 +29,13 @@ function readVolume(): number {
 }
 
 /**
- * Sound is OFF by default until the user explicitly opts in.
- * Handles first-keystroke opt-in hint and iOS Safari AudioContext unlock.
+ * Sound is ON by default, like the native app. The AudioContext is unlocked on
+ * the first pointer or key gesture (iOS Safari requirement); writers can mute
+ * it from the ink-dot popover or the Studio.
  */
 export function useTypewriterAudio() {
   const [enabled, setEnabled] = useState<boolean>(() =>
-    readBool(SOUND_ENABLED_KEY, false)
+    readBool(SOUND_ENABLED_KEY, true)
   );
   const [volume, setVolumeState] = useState<number>(readVolume);
   const [showEnableHint, setShowEnableHint] = useState(false);

@@ -1,0 +1,420 @@
+.rodLayer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 0;
+  z-index: 30;
+  pointer-events: none;
+  transition: transform 280ms cubic-bezier(0.3, 1, 0.4, 1), opacity 160ms ease-out;
+  will-change: transform;
+}
+
+.gliding {
+  transition: transform 560ms cubic-bezier(0.32, 1.1, 0.42, 1);
+}
+
+.hidden {
+  opacity: 0;
+  transition: none;
+}
+
+.machine {
+  position: relative;
+  /* The platen is a little wider than the paper on big screens */
+  width: calc(var(--machine-w, min(100%, var(--machine-max))) + 2 * var(--rod-overhang, 0px));
+  max-width: 100%;
+  height: 0;
+  margin: 0 auto;
+}
+
+/* ——— Rod ——— */
+.rod {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(var(--rod-h) / -2);
+  height: var(--rod-h);
+  display: flex;
+  align-items: center;
+}
+
+.bar {
+  flex: 1;
+  height: 100%;
+  background: var(--rod-body);
+  box-shadow:
+    0 2px 3px rgba(10, 6, 10, 0.28),
+    0 5px 10px rgba(10, 6, 10, 0.12);
+}
+
+.cap {
+  position: relative;
+  flex-shrink: 0;
+  width: 12px;
+  height: calc(var(--rod-h) + 8px);
+  background: var(--rod-cap-body);
+  border-radius: 3px;
+  box-shadow:
+    0 2px 4px rgba(10, 6, 10, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.16);
+}
+
+/* Machined groove on the inner side of each end cap */
+.cap::after {
+  content: '';
+  position: absolute;
+  top: 2px;
+  bottom: 2px;
+  width: 2px;
+  border-radius: 1px;
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.capLeft {
+  border-radius: 2px 4px 4px 2px;
+}
+
+.capLeft::after {
+  right: 3px;
+}
+
+.capRight {
+  border-radius: 4px 2px 2px 4px;
+}
+
+.capRight::after {
+  left: 3px;
+}
+
+/* ——— Head ——— */
+.headTrack {
+  position: absolute;
+  left: var(--rod-overhang, 0px);
+  top: 0;
+  width: 0;
+  height: 0;
+  transition: transform 75ms cubic-bezier(0.25, 0.9, 0.3, 1);
+  will-change: transform;
+}
+
+.gliding .headTrack {
+  transition: transform 560ms cubic-bezier(0.32, 1.1, 0.42, 1);
+}
+
+.returning {
+  transition: transform 250ms cubic-bezier(0.2, 1.12, 0.34, 1);
+}
+
+.pill {
+  position: absolute;
+  left: calc(var(--pill-w) / -2);
+  top: calc(var(--pill-h) / -2);
+  width: var(--pill-w);
+  height: var(--pill-h);
+  margin: 0;
+  padding: 0;
+  border-radius: 999px;
+  border: 1px solid var(--pill-border);
+  background: linear-gradient(
+    180deg,
+    var(--pill-top) 0%,
+    var(--pill-mid) 55%,
+    var(--pill-bottom) 100%
+  );
+  box-shadow:
+    var(--pill-shadow),
+    inset 0 1px 0 rgba(255, 255, 255, 0.55),
+    inset 0 -2px 3px rgba(0, 0, 0, 0.07);
+  z-index: 2;
+  font: inherit;
+  color: inherit;
+  transition:
+    background var(--duration-theme) var(--ease-out),
+    box-shadow var(--duration-theme) var(--ease-out),
+    border-color var(--duration-theme) var(--ease-out);
+}
+
+button.pill {
+  pointer-events: auto;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+button.pill:active {
+  transform: scale(0.96);
+}
+
+.leds {
+  position: absolute;
+  left: 13px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.led {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  transition:
+    background-color 520ms ease-out,
+    box-shadow 520ms ease-out;
+}
+
+.led.on {
+  transition:
+    background-color 60ms ease-out,
+    box-shadow 60ms ease-out;
+}
+
+.led1 {
+  background-color: var(--led-1-idle);
+}
+
+.led1.on {
+  background-color: var(--led-1-on);
+  box-shadow: 0 0 5px 1px var(--led-1-glow);
+}
+
+.led2 {
+  background-color: var(--led-2);
+}
+
+.led2.on {
+  background-color: var(--led-2-on);
+}
+
+:global([data-theme='night']) .led2 {
+  box-shadow: 0 0 5px 1px rgba(255, 126, 69, 0.45);
+}
+
+.led3 {
+  background-color: var(--led-3);
+}
+
+.led3.on {
+  background-color: var(--led-3-on);
+  box-shadow: 0 0 6px 1px var(--led-1-glow);
+}
+
+/* ——— Typebar striker (upright T) ——— */
+.striker {
+  position: absolute;
+  left: -9px;
+  bottom: calc(var(--pill-h) / 2 - 1px);
+  width: 18px;
+  height: var(--striker-h);
+  z-index: 1;
+  transform-origin: 50% 100%;
+}
+
+.strikerCap {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 18px;
+  height: 6px;
+  box-sizing: border-box;
+  border-top: 1.8px solid var(--striker-ink);
+  border-bottom: 1.8px solid var(--striker-ink);
+  border-left: 1px solid var(--striker-ink);
+  border-right: 1px solid var(--striker-ink);
+  border-radius: 1.5px;
+  background: var(--striker-cap-fill);
+}
+
+.strikerStem {
+  position: absolute;
+  top: 6px;
+  left: 50%;
+  width: 6px;
+  height: calc(var(--striker-h) - 9px);
+  transform: translateX(-50%);
+  box-sizing: border-box;
+  border-left: 1.4px solid var(--striker-ink);
+  border-right: 1.4px solid var(--striker-ink);
+  background: var(--striker-cap-fill);
+}
+
+.strikerBase {
+  position: absolute;
+  bottom: 0;
+  left: 1px;
+  width: 16px;
+  height: 3px;
+  border-radius: 1px 1px 0 0;
+  background: var(--striker-ink);
+}
+
+.hitA {
+  animation: strikeA 130ms cubic-bezier(0.2, 0.9, 0.3, 1);
+}
+
+.hitB {
+  animation: strikeB 130ms cubic-bezier(0.2, 0.9, 0.3, 1);
+}
+
+@keyframes strikeA {
+  0% {
+    transform: translateY(0);
+  }
+  35% {
+    transform: translateY(-7px) scaleY(1.06);
+  }
+  100% {
+    transform: translateY(0);
+  }
+}
+
+@keyframes strikeB {
+  0% {
+    transform: translateY(0);
+  }
+  35% {
+    transform: translateY(-7px) scaleY(1.06);
+  }
+  100% {
+    transform: translateY(0);
+  }
+}
+
+/* ——— Night lamp bulb at the typebar foot ——— */
+.bulb {
+  position: absolute;
+  left: -16px;
+  top: calc(var(--pill-h) / -2 - 5px);
+  width: 32px;
+  height: 10px;
+  border-radius: 50%;
+  background: radial-gradient(
+    closest-side,
+    rgba(255, 252, 246, 1) 0%,
+    rgba(255, 232, 214, 0.85) 45%,
+    rgba(255, 214, 190, 0) 100%
+  );
+  opacity: 0;
+  transform: scale(0.3);
+  z-index: 3;
+  pointer-events: none;
+  transition:
+    opacity 200ms ease-out,
+    transform 200ms ease-out;
+}
+
+.bulbOn {
+  opacity: 1;
+  transform: scale(1);
+  animation: bulbIgnite 520ms ease-out;
+}
+
+@keyframes bulbIgnite {
+  0% {
+    opacity: 0;
+    transform: scale(0.3);
+  }
+  30% {
+    opacity: 0;
+  }
+  42% {
+    opacity: 0.9;
+    transform: scale(0.8);
+  }
+  52% {
+    opacity: 0.25;
+  }
+  64% {
+    opacity: 1;
+    transform: scale(1.05);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* ——— Carriage-return motion trail ——— */
+.trail {
+  position: absolute;
+  top: calc(var(--pill-h) / -2 + 2px);
+  left: calc(var(--pill-w) / 2 - 18px);
+  width: 90px;
+  height: calc(var(--pill-h) - 4px);
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--pill-mid) 0%, transparent 100%);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.returning .trail {
+  animation: trail 260ms ease-out;
+}
+
+.returning .pill,
+.returning .striker {
+  animation: returnBlur 260ms ease-out;
+}
+
+@keyframes trail {
+  0% {
+    opacity: 0.75;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes returnBlur {
+  0% {
+    filter: blur(1.4px);
+  }
+  70% {
+    filter: blur(0.4px);
+  }
+  100% {
+    filter: none;
+  }
+}
+
+.jam .pill,
+.jam .striker {
+  animation: headJam 260ms ease-out;
+}
+
+@keyframes headJam {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  20% {
+    translate: -6px 0;
+  }
+  45% {
+    translate: 6px 0;
+  }
+  70% {
+    translate: -3px 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rodLayer,
+  .gliding,
+  .headTrack,
+  .returning {
+    transition-duration: 1ms;
+  }
+
+  .hitA,
+  .hitB,
+  .bulbOn,
+  .returning .trail,
+  .returning .pill,
+  .returning .striker,
+  .jam .pill,
+  .jam .striker {
+    animation: none;
+  }
+}

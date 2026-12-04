@@ -1,0 +1,64 @@
+.feed {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 13;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+/* Soft shade cast by the platen onto the incoming paper */
+.shadow {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 46px;
+  background: linear-gradient(
+    to bottom,
+    rgba(30, 20, 26, 0.12) 0%,
+    rgba(30, 20, 26, 0.04) 45%,
+    rgba(30, 20, 26, 0) 100%
+  );
+}
+
+.layer {
+  position: absolute;
+  inset: 0;
+}
+
+.l1 {
+  backdrop-filter: blur(0.6px);
+  -webkit-backdrop-filter: blur(0.6px);
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 22px);
+  mask-image: linear-gradient(to bottom, transparent 0, #000 22px);
+}
+
+.l2 {
+  backdrop-filter: blur(1.2px);
+  -webkit-backdrop-filter: blur(1.2px);
+  -webkit-mask-image: linear-gradient(to bottom, transparent 14px, #000 52px);
+  mask-image: linear-gradient(to bottom, transparent 14px, #000 52px);
+}
+
+.l3 {
+  backdrop-filter: blur(2.4px);
+  -webkit-backdrop-filter: blur(2.4px);
+  -webkit-mask-image: linear-gradient(to bottom, transparent 40px, #000 100px);
+  mask-image: linear-gradient(to bottom, transparent 40px, #000 100px);
+}
+
+.l4 {
+  backdrop-filter: blur(4.5px);
+  -webkit-backdrop-filter: blur(4.5px);
+  -webkit-mask-image: linear-gradient(to bottom, transparent 85px, #000 180px);
+  mask-image: linear-gradient(to bottom, transparent 85px, #000 180px);
+}
+
+.l5 {
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  -webkit-mask-image: linear-gradient(to bottom, transparent 160px, #000 300px);
+  mask-image: linear-gradient(to bottom, transparent 160px, #000 300px);
+}

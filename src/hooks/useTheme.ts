@@ -32,7 +32,7 @@ function applyThemeToDom(theme: ThemeMode): void {
   document.documentElement.setAttribute('data-theme', theme);
   const meta = document.querySelector('meta[name="theme-color"]');
   if (meta) {
-    meta.setAttribute('content', theme === 'night' ? '#120D14' : '#EFE8DF');
+    meta.setAttribute('content', theme === 'night' ? '#0B080B' : '#F6EFE6');
   }
 }
 

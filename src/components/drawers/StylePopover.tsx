@@ -12,6 +12,13 @@ interface StylePopoverProps {
   settings: PageSettings;
   onChange: (patch: Partial<PageSettings>) => void;
   onClose: () => void;
+  /** Optional typewriter sound controls shown at the top of the popover. */
+  sound?: {
+    enabled: boolean;
+    volume: number;
+    onToggle: (next: boolean) => void;
+    onVolume: (next: number) => void;
+  };
 }
 
 const PAPER_OPTIONS: { id: PaperColor; label: string; hex: string }[] = [
@@ -31,6 +38,7 @@ export function StylePopover({
   settings,
   onChange,
   onClose,
+  sound,
 }: StylePopoverProps) {
   return (
     <section
@@ -52,6 +60,38 @@ export function StylePopover({
           ×
         </button>
       </div>
+
+      {sound && (
+        <div className={styles.controlRow}>
+          <label htmlFor="platen-style-sound" className={styles.label}>
+            Typewriter sound
+          </label>
+          <input
+            type="range"
+            min={0}
+            max={100}
+            aria-label="Sound volume"
+            value={Math.round(sound.volume * 100)}
+            disabled={!sound.enabled}
+            className={styles.rangeInput}
+            style={{ flex: 1, minWidth: 0 }}
+            onChange={(e) => sound.onVolume(Number(e.target.value) / 100)}
+          />
+          <button
+            id="platen-style-sound"
+            type="button"
+            role="switch"
+            aria-checked={sound.enabled}
+            className={[styles.switchBtn, sound.enabled ? styles.switchOn : '']
+              .filter(Boolean)
+              .join(' ')}
+            onClick={() => sound.onToggle(!sound.enabled)}
+          >
+            <span className={styles.switchThumb} />
+            <span className={styles.switchText}>{sound.enabled ? 'On' : 'Off'}</span>
+          </button>
+        </div>
+      )}
 
       <div className={styles.controlCol}>
         <span className={styles.label}>Font size</span>

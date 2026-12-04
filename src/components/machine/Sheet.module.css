@@ -1,0 +1,128 @@
+.sheet {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: calc(100% + 160px);
+  z-index: 5;
+  overflow: hidden;
+  border-radius: var(--sheet-radius) var(--sheet-radius) 0 0;
+  background-color: var(--sheet-color, #F6EFE6);
+  box-shadow:
+    0 -1px 0 rgba(255, 255, 255, 0.35),
+    0 -6px 26px rgba(0, 0, 0, 0.35);
+  transform: translate3d(0, var(--paper-top, -160px), 0);
+  will-change: transform;
+  transition: background-color var(--duration-theme) var(--ease-out);
+}
+
+/* Archival paper grain (fractal noise) */
+.grain {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.055;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 180px 180px;
+  background-position: 0 calc(var(--paper-shift, 0px) - var(--paper-top, 0px));
+}
+
+/* Sparse ink specks scattered on the sheet, like the app's paper */
+.specks {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='340'%3E%3Cg fill='%232C2228'%3E%3Ccircle cx='85.6' cy='54.1' r='0.68' fill-opacity='0.39'/%3E%3Ccircle cx='139.0' cy='125.4' r='0.38' fill-opacity='0.63'/%3E%3Ccircle cx='13.4' cy='148.0' r='0.38' fill-opacity='0.40'/%3E%3Ccircle cx='111.0' cy='278.5' r='0.41' fill-opacity='0.47'/%3E%3Ccircle cx='162.1' cy='318.6' r='0.64' fill-opacity='0.57'/%3E%3Ccircle cx='250.0' cy='19.5' r='0.78' fill-opacity='0.51'/%3E%3Ccircle cx='40.4' cy='43.1' r='0.50' fill-opacity='0.80'/%3E%3Ccircle cx='49.5' cy='197.1' r='0.67' fill-opacity='0.55'/%3E%3Ccircle cx='142.0' cy='24.8' r='0.38' fill-opacity='0.46'/%3E%3Ccircle cx='175.5' cy='146.0' r='0.51' fill-opacity='0.67'/%3E%3Ccircle cx='118.2' cy='103.5' r='0.75' fill-opacity='0.73'/%3E%3Ccircle cx='65.5' cy='194.7' r='0.61' fill-opacity='0.83'/%3E%3Ccircle cx='187.8' cy='99.6' r='0.84' fill-opacity='0.41'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 260px 340px;
+  background-position: 0 calc(var(--paper-shift, 0px) - var(--paper-top, 0px));
+}
+
+/* ——— Tractor-feed margins (continuous-form / DMP paper) ——— */
+.tractor {
+  --hole-pitch: 24px;
+  --hole-core: rgba(26, 18, 24, 0.7);
+  --hole-rim: rgba(26, 18, 24, 0.34);
+  --perf: rgba(44, 34, 40, 0.2);
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 34px;
+  pointer-events: none;
+  background-repeat: repeat-y, repeat-y, repeat-y;
+}
+
+/* Hole = dark core (the platen behind) + soft rim; then a pale lip where the
+   punch pressed the fibres down; then the dashed tear line */
+.tractorLeft {
+  left: 0;
+  background-image:
+    radial-gradient(circle at 14px 12px, var(--hole-core) 0 3.3px, var(--hole-rim) 4px, transparent 4.6px),
+    radial-gradient(circle at 14px 13px, rgba(255, 255, 255, 0.55) 0 4.6px, transparent 5.4px),
+    linear-gradient(to bottom, var(--perf) 0 55%, transparent 55% 100%);
+  background-size: 34px var(--hole-pitch), 34px var(--hole-pitch), 1px 6px;
+  background-position:
+    0 calc(var(--paper-shift, 0px) - var(--paper-top, 0px)),
+    0 calc(var(--paper-shift, 0px) - var(--paper-top, 0px)),
+    31px calc(var(--paper-shift, 0px) - var(--paper-top, 0px));
+}
+
+.tractorRight {
+  right: 0;
+  background-image:
+    radial-gradient(circle at 20px 12px, var(--hole-core) 0 3.3px, var(--hole-rim) 4px, transparent 4.6px),
+    radial-gradient(circle at 20px 13px, rgba(255, 255, 255, 0.55) 0 4.6px, transparent 5.4px),
+    linear-gradient(to bottom, var(--perf) 0 55%, transparent 55% 100%);
+  background-size: 34px var(--hole-pitch), 34px var(--hole-pitch), 1px 6px;
+  background-position:
+    0 calc(var(--paper-shift, 0px) - var(--paper-top, 0px)),
+    0 calc(var(--paper-shift, 0px) - var(--paper-top, 0px)),
+    2px calc(var(--paper-shift, 0px) - var(--paper-top, 0px));
+}
+
+/*
+ * The sheet bends away over the platen: a lip of blank paper at the top edge,
+ * a soft crease at the roller horizon, then shading that fades down the curl.
+ */
+.edgeShade {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: calc(var(--curl-margin, 28px) + var(--curl-r, 96px));
+  pointer-events: none;
+  border-radius: inherit;
+  background: linear-gradient(
+    to bottom,
+    rgba(40, 28, 36, 0.12) 0,
+    rgba(40, 28, 36, 0.025) calc(var(--curl-margin, 28px) * 0.65),
+    rgba(40, 28, 36, 0.1) var(--curl-margin, 28px),
+    rgba(40, 28, 36, 0.05) calc(var(--curl-margin, 28px) + var(--curl-r, 96px) * 0.35),
+    rgba(40, 28, 36, 0) 100%
+  );
+}
+
+.jam {
+  animation: sheetJam 260ms var(--ease-out);
+}
+
+@keyframes sheetJam {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  25% {
+    translate: -4px 0;
+  }
+  50% {
+    translate: 4px 0;
+  }
+  75% {
+    translate: -2px 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .jam {
+    animation: none;
+  }
+}
