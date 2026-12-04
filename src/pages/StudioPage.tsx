@@ -1,5 +1,4 @@
 import { useMemo } from 'react';
-import { Link } from 'react-router-dom';
 import { TabBar } from '../components/machine/TabBar';
 import { usePages } from '../hooks/usePages';
 import { useScreenMetrics } from '../hooks/useScreenMetrics';
@@ -217,7 +216,7 @@ export function StudioPage() {
           </section>
 
           <p className={styles.footer}>
-            Pages stay on this device. <Link to="/about">About Platen</Link>
+            Pages stay on this device.
           </p>
         </div>
 
